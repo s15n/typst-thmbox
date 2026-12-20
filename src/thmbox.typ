@@ -209,7 +209,7 @@
   // set values
   let pa = args.pos()
   let num-pas = pa.len()
-  let title = if num-pas == 2 [#translations.variant("proof-of") #pa.at(0)] else {title}
+  let title = if num-pas == 2 {translations.proof-of(pa.at(0))} else {title}
   let body = if num-pas > 0 and num-pas <= 3 {pa.at(num-pas - 1)} else {body}
 
   [

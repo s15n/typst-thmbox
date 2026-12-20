@@ -163,8 +163,6 @@ And thank you to all who already did!
     "fr": "Démonstration du",
     "es": "Demostración del",
     "it": "Dimostrazione del",
-    // Need another parameter: [pa.at(0) の定理]
-    "ja": "Proof of",
     "nl": "Bewijs van",
     "ru": "Доказательство:",
   ),
@@ -183,6 +181,15 @@ And thank you to all who already did!
     lang-dict
   } else {
     context lang-dict.at(text.lang, default: lang-dict.at("en", default: key))
+  }
+}
+
+// Format the reference as content so its link and numbering stay intact.
+#let proof-of(reference) = context {
+  if text.lang == "ja" {
+    [#reference;の証明]
+  } else {
+    [#variant("proof-of") #reference]
   }
 }
 
